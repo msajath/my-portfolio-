@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  /* Only these colours exist. Working and failing carry meaning, so nothing else may use them. */
+  --color-*: initial;
+  --color-paper: #ffffff;
+  --color-ink: #0b1f4b;
+  --color-slate: #4a5a80;
+  --color-working: #1d53c6;
+  --color-failing: #ff8b1a;
+  --color-haze: #e6edfa;
+
+  --text-*: initial;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.5;
+  --text-label: 1.0625rem;
+  --text-label--line-height: 1.4;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --text-lead--line-height: 1.5;
+  --text-sub: clamp(1.25rem, 1.2rem + 0.25vw, 1.375rem);
+  --text-sub--line-height: 1.3;
+  --text-sub--letter-spacing: -0.01em;
+  --text-heading: clamp(1.875rem, 1.35rem + 2.2vw, 2.875rem);
+  --text-heading--line-height: 1.08;
+  --text-heading--letter-spacing: -0.025em;
+  --text-display: clamp(2.625rem, 0.9rem + 7.2vw, 5.75rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.035em;
+}
+
+@theme inline {
+  --font-sans: var(--font-schibsted);
+  --font-serif: var(--font-literata);
+}
+
+@layer base {
+  :root {
+    --side: 1.5rem;
+    /* The page margin. Bands run past it to the edge of the window, and their text still lines up. */
+    --gutter: max(var(--side), calc((100cqi - 75rem) / 2));
+  }
+
+  @media (width >= 48rem) {
+    :root {
+      --side: 2.5rem;
+    }
+  }
+
+  @media (width >= 64rem) {
+    :root {
+      --side: 4rem;
+    }
+  }
+
+  body {
+    container-type: inline-size;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  figcaption {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  figcaption {
+    margin-top: 1.25rem;
+    max-width: 38rem;
+    color: var(--color-slate);
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+  }
+}
+
+@utility px-gutter {
+  padding-inline: var(--gutter);
+}
+
+/*
+ * Recovery bands: name, time spent failing (to scale), fix.
+ * --seconds comes from the data, and --second is the width of one second.
+ */
+@layer components {
+  .band {
+    --second: 0.34%;
+    display: grid;
+    grid-template-columns: 52% calc(var(--seconds) * var(--second)) 1fr;
+    background: var(--color-haze);
+  }
+
+  .band-failing,
+  .band-rest {
+    /* One pixel of overlap hides the seam between two colours. */
+    margin-left: -1px;
+    clip-path: inset(0);
+  }
+
+  @media (width >= 48rem) {
+    .band {
+      --second: 0.36%;
+      grid-template-columns: 34% calc(var(--seconds) * var(--second)) 1fr;
+    }
+  }
+
+  /* All six fail together, and time runs 60 times faster than it did. */
+  @media (prefers-reduced-motion: no-preference) {
+    .bands-animated .band {
+      --start: 0.5s;
+      --failing: calc(var(--seconds) / 60 * 1s);
+    }
+
+    .bands-animated .band-failing {
+      animation: fill var(--failing) linear var(--start) backwards;
+    }
+
+    .bands-animated .band-rest {
+      animation: fill 0.35s ease-out calc(var(--start) + var(--failing)) backwards;
+    }
+  }
+
+  /* The replay button does nothing without motion or JavaScript. */
+  @media (prefers-reduced-motion: reduce), (scripting: none) {
+    .needs-motion {
+      display: none;
+    }
+  }
+}
+
+@keyframes fill {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
