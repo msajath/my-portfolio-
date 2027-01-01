@@ -2,6 +2,8 @@
 
 Read `PRD.md` first. It holds the requirements, the content rules and the design.
 
+- **Nothing goes live until the owner says so.** They are still adding features and fixing bugs in the projects. Until
+  then, don't merge into `main`, deploy, or publish the resume. The launch step in `PRD.md` says what to do first.
 - A number needs a source in the project it describes. Never estimate or round up.
 - Never link to the code of a private project, and never name teammates.
 - Personal details come from the owner of the site. Don't copy any from commits, accounts or other files.

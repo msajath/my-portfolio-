@@ -120,6 +120,9 @@ Blue turns orange when the incident opens and blue again when the service has re
 ## 11. Roadmap
 
 1. **Foundation.** Requirements, design, content model, home page and case studies.
-2. **Personal details.** LinkedIn, email, resume and education from the owner.
-3. **Launch.** Connect to Vercel, check the preview, then publish. Test contact links from a phone.
+2. **Personal details.** LinkedIn, email and education are in. The resume follows at launch, because it describes the
+   projects too.
+3. **Launch.** Waits for the owner's word, because the projects are still getting features and fixes. First compare every
+   case study and the resume with the current state of its project, and correct the numbers and the limits. Then add the
+   resume, connect to Vercel, check the preview and publish. Test the contact links from a phone.
 4. **Upkeep.** Add a project when it has results to show. Review the limits in each case study when a project changes.
