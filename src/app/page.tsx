@@ -24,7 +24,7 @@ export default function HomePage() {
               </span>
             ))}
           </h1>
-          <p className="mt-8 max-w-[44rem] text-lead">{site.intro}</p>
+          <p className="mt-8 max-w-[47rem] text-lead">{site.intro}</p>
         </div>
         <div className="mt-12 md:mt-16">
           <RecoveryReplay />
